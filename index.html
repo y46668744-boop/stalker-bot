@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Update</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            user-select: none; /* منع تحديد النص */
+        }
+        .lock-screen {
+            text-align: center;
+        }
+        input {
+            padding: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        #error-msg {
+            color: red;
+            display: none;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;" onkeydown="return false;">
+
+    <div class="lock-screen">
+        <h2>🔒 النظام مقفل</h2>
+        <p>أدخل كلمة المرور لفك القفل</p>
+        <input type="password" id="passInput" placeholder="كلمة المرور">
+        <br>
+        <button onclick="checkPass()">Unlock</button>
+        <p id="error-msg">كلمة المرور خاطئة!</p>
+    </div>
+
+<script>
+    // منع زر الرجوع وزر التطبيقات المفتوحة (يحتاج Fullscreen API)
+    document.addEventListener('keydown', function(e) {
+        if(e.key === "Escape") e.preventDefault();
+        if(e.key === "Backspace") e.preventDefault();
+    });
+
+    // محاولة الدخول في وضع ملء الشاشة لمنع الوصول للشريط العلوي
+    try {
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+        }
+    } catch(e) {}
+
+    function checkPass() {
+        var pass = document.getElementById("passInput").value;
+        // ضع كلمة السر الخاصة بك هنا
+        if(pass === "1234") { 
+            document.body.innerHTML = "<h1 style='color:green'>تم فك القفل بنجاح</h1>";
+            setTimeout(function(){
+                document.exitFullscreen();
+            }, 1000);
+        } else {
+            document.getElementById("error-msg").style.display = "block";
+            // اهتزاز الجهاز إذا كان مدعوم
+            if(navigator.vibrate) navigator.vibrate(200);
+        }
+    }
+</script>
+
+</body>
+</html>
